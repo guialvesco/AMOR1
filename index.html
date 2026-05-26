@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    (function(){
+      emailjs.init("guj0w80y0h9W4v71O");
+    })();
+  </script>
+</head>
+<body>
+
+  <form id="meuFormulario">
+    <input type="text" name="nome" placeholder="Seu nome" required>
+    <br><br>
+
+    <input type="email" name="email" placeholder="Seu email" required>
+    <br><br>
+
+    <textarea name="mensagem" placeholder="Digite aqui"></textarea>
+    <br><br>
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  <script>
+    document.getElementById("meuFormulario").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      emailjs.sendForm(
+  "service_amor",
+  "template_o8l5zyi",
+  this,
+  "guj0w80y0h9W4v71O"
+
+      ).then(function() {
+        alert("Mensagem enviada!");
+      }, function(error) {
+        alert("Erro ao enviar: " + JSON.stringify(error));
+      });
+    });
+  </script>
+
+</body>
+</html>
